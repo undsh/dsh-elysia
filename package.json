@@ -22,12 +22,17 @@
   },
   "types": "./dist/index.d.mts",
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  },
   "scripts": {
     "build": "tsdown",
     "coverage": "pnpm run build && pnpm --filter dsh-plugin-playground build && vitest run --coverage",
     "dev": "tsdown --watch",
+    "docs": "automd --input README.md && automd --input README.en.md",
     "knip": "knip",
     "lint": "eslint --cache",
     "prepack": "nr build",
@@ -42,6 +47,7 @@
     "build": "Build the library for publishing",
     "coverage": "Run the test suite and collect coverage reports",
     "dev": "Rebuild on change during development",
+    "docs": "Generate the README API reference from JSDoc",
     "knip": "Find unused files, exports and dependencies",
     "lint": "Check for code style issues",
     "prepack": "Build before publishing",
@@ -53,8 +59,8 @@
     "prepare": "Set up git hooks and skills"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.4",
-    "@deepseek-ai/dsh-host-webserver": "^0.2.0-rc.2",
+    "@deepseek-ai/cordis": "^4.2.0",
+    "@deepseek-ai/dsh-host-webserver": "^0.3.0-rc.1",
     "@genapi/shared": "^4.1.4",
     "typescript": "^5.8.3 || ^6.0.3"
   },
@@ -83,6 +89,7 @@
     "@genapi/shared": "catalog:",
     "@types/node": "catalog:types",
     "@vitest/coverage-v8": "catalog:testing",
+    "automd": "catalog:cli",
     "bumpp": "catalog:cli",
     "eslint": "catalog:cli",
     "eslint-plugin-slop": "catalog:cli",
@@ -102,7 +109,7 @@
     "vitest": "catalog:testing"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm i --frozen-lockfile --ignore-scripts --offline && pnpm run ci && npx nano-staged"
+    "pre-commit": "pnpm i --frozen-lockfile --ignore-scripts --offline && pnpm run ci && pnpm exec nano-staged"
   },
   "nano-staged": {
     "*.{js,ts,tsx,json,css,md,yaml,vue}": "eslint --fix --no-warn-ignored"

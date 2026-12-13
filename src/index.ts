@@ -19,6 +19,7 @@ export interface HostContext<Options = undefined> {
   __host_instance: HostServiceInstance<Options>
 }
 
+/** Native Elysia app decorated with the Cordis context and options for one activation. */
 export type HostApp<Options = undefined> = Elysia<'', {
   decorator: { __host_instance: HostServiceInstance<Options> }
   store: Record<never, never>
@@ -26,12 +27,14 @@ export type HostApp<Options = undefined> = Elysia<'', {
   resolve: Record<never, never>
 }>
 
+/** Callable host service; each activation registers routes and returns a disposer. */
 export type HostService<Options = undefined> = (undefined extends Options
   ? (ctx: Context, options?: Options) => () => void
   : (ctx: Context, options: Options) => () => void) & {
     __host_instance?: HostServiceInstance<Options>
   }
 
+/** Match the start of a dynamic route segment. */
 const DYNAMIC_ROUTE_RE = /\/[^/]*[:*]/
 
 /** Register native Elysia routes on the existing host, without listening. */
@@ -97,8 +100,12 @@ export function defineWebServer<Options = undefined>(setup: (app: HostApp<Option
         }
         routedApp.event = app.event
         const handler = toNodeHandler(routedApp.fetch) as RequestListener
+        // Hosts default named routes to required admission since DSH 0.2.3.
+        // dsh-elysia holds no credential policy, so it keeps the pre-upgrade
+        // public behavior; the host's connection source checks still apply.
         disposers.push(webServer.register({
           ...route,
+          auth: 'anonymous',
           handler: async (req, res) => {
             const method = req.method ?? 'GET'
             if (!methods.has('ALL') && !methods.has(method) && !(method === 'HEAD' && methods.has('GET'))) {

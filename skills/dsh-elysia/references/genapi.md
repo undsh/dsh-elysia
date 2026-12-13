@@ -55,6 +55,10 @@ export const server = defineWebServer((app) => {
 
 Schemas are native Elysia `t.Object` route options, not another schema format. Read native context.query/body; no parsing helper is needed. Optional schema fields produce optional client inputs, and body is an object contract with named fields. Keep schema validation present even when a separate handler has a typed Elysia Context.
 
+Keep schemas and request reads at the route, then pass parsed values to a
+[domain service](service.md). GenAPI only sees contracts attached to the route
+or its handler.
+
 Static generation supports default JSON body parsing with no `parse` option. Every explicit `parse` option is conservatively rejected, including `parse: 'json'`; wire contracts after custom parsing are not inferred. This is a GenAPI limitation, not a runtime restriction on native Elysia parsing hooks.
 
 Generation rejects `t.Transform` schemas, including nested transforms, with `transform schemas require separate wire contracts and are not supported`. The wire JSON type and decoded handler type can differ, so treating Static alone as both contracts is unsafe. Use supported non-transform schemas until both sides are modeled explicitly.

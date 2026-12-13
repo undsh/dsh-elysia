@@ -4,6 +4,8 @@ catalogMode: prefer
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - '@antfu/skills@0.1.0'
+  - '@deepseek-ai/cordis@4.2.0'
+  - '@deepseek-ai/dsh-host-webserver@0.3.0-rc.1'
 
 trustPolicy: no-downgrade
 
@@ -20,11 +22,12 @@ packages:
   - examples/*
 
 allowBuilds:
+  '@parcel/watcher': true
   esbuild: true
   simple-git-hooks: true
 
 catalog:
-  '@deepseek-ai/dsh-host-webserver': ^0.2.0-rc.2
+  '@deepseek-ai/dsh-host-webserver': ^0.3.0-rc.1
   '@elysiajs/node': ^1.4.5
   '@genapi/core': ^4.1.4
   '@genapi/pipeline': ^4.1.4
@@ -40,6 +43,7 @@ catalogs:
   cli:
     '@antfu/eslint-config': ^9.5.1
     '@antfu/ni': ^30.6.0
+    automd: ^0.4.3
     bumpp: ^12.3.0
     eslint: ^10.11.0
     eslint-plugin-slop: ^0.1.3
