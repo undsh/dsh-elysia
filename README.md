@@ -22,7 +22,7 @@ pnpm add dsh-elysia elysia@1.4.30
 <details>
 <summary>Are you an AI?</summary>
 
-可运行 <code>npx skills add omdsh-dev/dsh-elysia --skill dsh-elysia -y</code> 安装技能。请先询问使用者需要支持哪些 Agent，通过 <code>--agent</code> 避免安装不需要的代理目录。
+可运行 <code>npx skills add undsh/dsh-elysia --skill dsh-elysia -y</code> 安装技能。请先询问使用者需要支持哪些 Agent，通过 <code>--agent</code> 避免安装不需要的代理目录。
 
 </details>
 
@@ -303,9 +303,9 @@ MIT，保留原 [许可证](<LICENSE.md>)。
 [npm-downloads-href]: https://npmjs.com/package/dsh-elysia
 [bundle-src]: https://img.shields.io/bundlephobia/minzip/dsh-elysia?style=flat&colorA=080f12&colorB=1fa669&label=minzip
 [bundle-href]: https://bundlephobia.com/result?p=dsh-elysia
-[license-src]: https://img.shields.io/github/license/omdsh-dev/dsh-elysia.svg?style=flat&colorA=080f12&colorB=1fa669
-[license-href]: https://github.com/omdsh-dev/dsh-elysia/blob/main/LICENSE.md
+[license-src]: https://img.shields.io/github/license/undsh/dsh-elysia.svg?style=flat&colorA=080f12&colorB=1fa669
+[license-href]: https://github.com/undsh/dsh-elysia/blob/main/LICENSE.md
 [jsdocs-src]: https://img.shields.io/badge/jsdocs-reference-080f12?style=flat&colorA=080f12&colorB=1fa669
 [jsdocs-href]: https://www.jsdocs.io/package/dsh-elysia
-[coverage-src]: https://codecov.io/gh/omdsh-dev/dsh-elysia/graph/badge.svg
-[coverage-href]: https://codecov.io/gh/omdsh-dev/dsh-elysia
+[coverage-src]: https://codecov.io/gh/undsh/dsh-elysia/graph/badge.svg
+[coverage-href]: https://codecov.io/gh/undsh/dsh-elysia

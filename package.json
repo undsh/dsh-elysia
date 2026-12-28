@@ -6,12 +6,12 @@
   "description": "Elysia route services for the DeepSeek Harness WebServer and Cordis lifecycle",
   "author": "Anthony Fu <anthonyfu117@hotmail.com>",
   "license": "MIT",
-  "homepage": "https://github.com/omdsh-dev/dsh-elysia#readme",
+  "homepage": "https://github.com/undsh/dsh-elysia#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/omdsh-dev/dsh-elysia.git"
+    "url": "git+https://github.com/undsh/dsh-elysia.git"
   },
-  "bugs": "https://github.com/omdsh-dev/dsh-elysia/issues",
+  "bugs": "https://github.com/undsh/dsh-elysia/issues",
   "keywords": [],
   "sideEffects": false,
   "exports": {
