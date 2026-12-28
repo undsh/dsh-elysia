@@ -17,7 +17,7 @@
 pnpm add dsh-elysia elysia@1.4.30
 ```
 
-> Requires DSH 0.3.0-rc.1 or later. Uses Elysia **1.4.30** and `@elysiajs/node` **1.4.5**. The host must provide `webServer` before activation; plugins must not call `listen`.
+> Requires DSH 0.4.x (`>=0.4.0-rc.1 <0.5.0`) and Cordis 4.3. Uses Elysia **1.4.30** and `@elysiajs/node` **1.4.5**. The host must provide `webServer` before activation; plugins must not call `listen`.
 
 <details>
 <summary>Are you an AI?</summary>

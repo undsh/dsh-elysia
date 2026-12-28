@@ -29,7 +29,7 @@ The options argument is optional when Options is undefined. The host must provid
 
 A failed activation rolls back only its own route registrations. Successful activation updates `server.__host_instance`. Disposing an older activation leaves the newer one intact; disposing the current one does not restore an earlier instance.
 
-Routes register with `auth: 'anonymous'`. DSH 0.3.0-rc.1 defaults named routes to
+Routes register with `auth: 'anonymous'`. DSH 0.4.0-rc.1 defaults named routes to
 `auth: 'required'`, and dsh-elysia holds no credential policy, so it keeps the
 anonymous registration. The host's connection checks still apply; authorization
 stays with the plugin's own Elysia hooks.
@@ -87,4 +87,4 @@ runtime. See [Domain services](service.md) for the route and tool example.
 
 ## Security
 
-Do not remove trust-boundary schemas, authentication, authorization, or body limits. Elysia schema validation is not a replacement for authentication or request-size protection. DSH 0.3.0-rc.1 route admission defaults to `required`, but dsh-elysia registers anonymously, so the plugin's own hooks are the trust boundary. Do not start a separate server for plugins or tests of existing host integration.
+Do not remove trust-boundary schemas, authentication, authorization, or body limits. Elysia schema validation is not a replacement for authentication or request-size protection. DSH 0.4.0-rc.1 route admission defaults to `required`, but dsh-elysia registers anonymously, so the plugin's own hooks are the trust boundary. Do not start a separate server for plugins or tests of existing host integration.

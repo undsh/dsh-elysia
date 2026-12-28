@@ -69,6 +69,35 @@ describe('host service', () => {
     expect(await (await fetch(`${base}/hello`)).text()).toBe('replacement')
   })
 
+  it('mounts and removes routes with a Cordis plugin fiber', async () => {
+    const service = defineWebServer<{ version: number }>((app) => {
+      app.get('/plugin-lifecycle', event => ({
+        version: getServerOptions(event).version,
+        port: getServerContext(event).webServer.port,
+      }))
+    })
+    const plugin = {
+      name: 'dsh-elysia:lifecycle-regression',
+      inject: ['webServer'],
+      apply(pluginCtx: Context) {
+        pluginCtx.effect(() => service(pluginCtx, { version: 1 }), 'dsh-elysia:routes')
+      },
+    }
+    const first = ctx.plugin(plugin)
+    disposers.push(() => first.dispose())
+    await first
+    expect(await (await fetch(`${base}/plugin-lifecycle`)).json()).toEqual({ version: 1, port: ctx.webServer.port })
+    expect(getServerContext(service)).toBe(first.ctx)
+    await first.dispose()
+    expect((await fetch(`${base}/plugin-lifecycle`)).status).toBe(404)
+    expect(() => getServerOptions(service)).toThrow('service is not active')
+    const second = ctx.plugin(plugin)
+    disposers.push(() => second.dispose())
+    await second
+    expect(await (await fetch(`${base}/plugin-lifecycle`)).json()).toEqual({ version: 1, port: ctx.webServer.port })
+    expect(() => service(ctx, { version: 2 })).toThrow('duplicate exact route')
+  })
+
   it('binds native context/options per activation and clears disposed instances', async () => {
     interface Options { name: string }
     const first = { name: 'first' }

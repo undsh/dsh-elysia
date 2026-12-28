@@ -17,7 +17,7 @@
 pnpm add dsh-elysia elysia@1.4.30
 ```
 
-> 需要 DSH 0.3.0-rc.1 及以上。使用 Elysia **1.4.30** 与 `@elysiajs/node` **1.4.5**；宿主须在插件激活前提供 `webServer`，插件不要调用 `listen`。
+> 需要 DSH 0.4.x（`>=0.4.0-rc.1 <0.5.0`）与 Cordis 4.3。使用 Elysia **1.4.30** 与 `@elysiajs/node` **1.4.5**；宿主须在插件激活前提供 `webServer`，插件不要调用 `listen`。
 
 <details>
 <summary>Are you an AI?</summary>
