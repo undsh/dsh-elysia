@@ -2,7 +2,7 @@
 name: dsh-elysia
 description: Build or review DeepSeek Harness plugin routes with Elysia and Cordis. Use for defineWebServer, getServerContext, getServerOptions, sharing domain logic with defineService, or generating typed clients with dsh-elysia/genapi.
 license: MIT
-compatibility: Requires Node.js, pnpm, Elysia 1.4.30, @elysiajs/node 1.4.5 and a DSH 0.3.0-rc.1 host providing webServer. Bun is not required.
+compatibility: Requires Node.js, pnpm, Elysia 1.4.30, @elysiajs/node 1.4.5 and a DSH 0.4.x host (>=0.4.0-rc.1 <0.5.0) with Cordis 4.3 providing webServer. Bun is not required.
 metadata:
   author: omdsh-dev
   version: "0.0.0"
